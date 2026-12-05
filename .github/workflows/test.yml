@@ -29,21 +29,22 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - uses: browser-actions/setup-chrome@v2
+        id: setup-chrome
         with:
-          chrome-version: '156'
+          chrome-version: '158'
           install-chromedriver: true
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: semeru
           java-version: '25'
           cache: 'sbt'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Cache the target and node_modules folder
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ./target
@@ -63,6 +64,7 @@ jobs:
           sbt test
         env:
           HEADLESS: true
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
       - name: Publish Test Report
         id: report
         uses: mikepenz/action-junit-report@v6

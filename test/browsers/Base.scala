@@ -18,6 +18,7 @@ import scala.jdk.CollectionConverters.ListHasAsScala
 trait Base extends base.Base with MockedTimeChangeListener {
   lazy val webDriver: ChromeDriver = {
     val options = new ChromeOptions()
+    sys.env.get("CHROME_BIN").filter(_.nonEmpty).foreach(options.setBinary)
     if (sys.env.get("HEADLESS").contains("true")) {
       options.addArguments("--headless")
       println("Running Chrome in the headless mode")

@@ -36,15 +36,14 @@ How to use
 
 - `nvm install 22`, `nvm alias default 22`, and `nvm use 22`
 
-5. Install Postgres.
-
-- Using Homebrew is recommended. Run `brew install postgresql`
-- Start Postgres with `brew services restart postgresql`
-
+5. Install [Docker](https://docs.docker.com/get-docker/). Postgres runs in Docker for both dev and test.
 6. Run `npm install` in order to install all npm packages.
-7. Run `cd setup && ./setup_db.sh` in order to set up the postgres database.
+7. Run `./setup/run_postgres.sh` in a separate terminal to start Postgres on port 5432 (stays in the foreground; Ctrl+C
+   to stop).
 
-- You may need to adjust the credentials `setup_db.sh` to be able to connect to your local Postgres.
+- It creates the `play_fast_dev` and `play_fast_test` databases on first run. Data persists in the `play_fast_pgdata`
+  Docker volume; run `docker volume rm play_fast_pgdata` to reset.
+- Stop any locally installed Postgres first (e.g. `brew services stop postgresql`) to free port 5432.
 
 7. Open 3 terminal windows:
 
