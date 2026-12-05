@@ -31,6 +31,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - uses: browser-actions/setup-chrome@v2
+        id: setup-chrome
         with:
           chrome-version: '156'
           install-chromedriver: true
@@ -63,6 +64,7 @@ jobs:
           sbt test
         env:
           HEADLESS: true
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
       - name: Publish Test Report
         id: report
         uses: mikepenz/action-junit-report@v6
